@@ -1,0 +1,548 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+ <style>
+    /* first form */
+          .partner-section {
+            background: black;
+            min-height: 100vh;
+            padding: 80px 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .partner-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(126, 211, 33, 0.1) 0%, transparent 50%);
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 50px;
+            line-height: 1.2;
+        }
+        
+        .highlight {
+            color: #7ed321;
+        }
+        
+        .form-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-control {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 15px;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .form-control:focus {
+            background: white;
+            border: 2px solid #7ed321;
+            box-shadow: 0 0 0 0.2rem rgba(126, 211, 33, 0.25);
+        }
+        
+        .form-select {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 15px;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .form-select:focus {
+            background: white;
+            border: 2px solid #7ed321;
+            box-shadow: 0 0 0 0.2rem rgba(126, 211, 33, 0.25);
+        }
+        
+        .btn-send-otp {
+            background: linear-gradient(45deg, #7ed321, #6bc01a);
+            border: none;
+            border-radius: 50px;
+            padding: 15px 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-send-otp:hover {
+            background: linear-gradient(45deg, #6bc01a, #5aa015);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(126, 211, 33, 0.3);
+        }
+        
+        .contact-info {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .contact-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        
+        .contact-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #cccccc;
+        }
+        
+        .phone-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #7ed321;
+        }
+        
+        .illustration {
+            text-align: start;
+            margin-bottom: 30px;
+        }
+        
+        .illustration img {
+            width: 500px;
+          height: 550px;
+        }
+       
+        
+        .error-message {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .success-message {
+            color: #7ed321;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            .business-illustration {
+                width: 250px;
+                height: 160px;
+                font-size: 3rem;
+            }
+        }
+
+
+
+/* second */
+        .partnership-section {
+            background-color: #1a1a1a;
+            padding: 80px 0;
+            color: white;
+        }
+        
+        .partnership-intro {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .intro-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #7ed321;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+        
+        .intro-description {
+            font-size: 1.5rem;
+            color: #ffffff;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+        
+        .divider {
+            width: 400px;
+            height: 2px;
+            background-color: #333;
+            margin: 60px auto;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 60px;
+        }
+        
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            margin-right: 30px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        .benefit-content {
+            flex: 1;
+        }
+        
+        .benefit-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #7ed321;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-description {
+            font-size: 1.2rem;
+            color: #ffffff;
+            line-height: 1.5;
+            margin: 0;
+        }
+        
+        .icon-technology {
+            color: #00bcd4;
+        }
+        
+        .icon-training {
+            color: #2196f3;
+        }
+        
+        .icon-research {
+            color: #00bcd4;
+        }
+        
+        .icon-marketing {
+            color: #e91e63;
+        }
+        
+        @media (max-width: 768px) {
+            .benefit-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .benefit-icon {
+                margin-right: 0;
+                margin-bottom: 20px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .intro-title {
+                font-size: 2rem;
+            }
+            
+            .intro-description {
+                font-size: 1.2rem;
+            }
+            
+            .benefit-title {
+                font-size: 1.5rem;
+            }
+            
+            .benefit-description {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+     <section class="partner-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <!-- Hero Title -->
+                    <h2 class="hero-title">
+                        Welcome to the First Step<br>
+                        of Becoming a <span class="highlight">TRACO</span> Partner
+                    </h2>
+                    
+                <div class="row align-items-center">
+    <!-- Illustration Column -->
+    <div class="col-lg-5 col-md-6">
+        <div class="illustration">
+            <div class="business-illustration">
+                {% if illustration and illustration.image %}
+                    <img src="{{ illustration.image.url }}" 
+                         alt="{{ illustration.alt_text|default:'Business Illustration' }}" 
+                         class="img-fluid illustration-image">
+                {% else %}
+                    <!-- Fallback to emoji or default image -->
+                    🤝
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+                        
+                        <!-- Form Column -->
+                        <div class="col-lg-7 col-md-6">
+                            <div class="form-container">
+                                <form method="POST" id="partnerForm">
+                                    {% csrf_token %}
+                                    
+                                    <div class="row">
+                                        <!-- Name Field -->
+                                        <div class="col-md-6">
+                                            <input type="text" 
+                                                   class="form-control" 
+                                                   name="name" 
+                                                   placeholder="Your Name" 
+                                                   required
+                                                   value="{{ form.name.value|default:'' }}">
+                                            {% if form.name.errors %}
+                                                <div class="error-message">{{ form.name.errors.0 }}</div>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <!-- Phone Field -->
+                                        <div class="col-md-6">
+                                            <input type="tel" 
+                                                   class="form-control" 
+                                                   name="phone" 
+                                                   placeholder="Phone Number" 
+                                                   required
+                                                   pattern="[0-9]{10}"
+                                                   value="{{ form.phone.value|default:'' }}">
+                                            {% if form.phone.errors %}
+                                                <div class="error-message">{{ form.phone.errors.0 }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Email Field -->
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <input type="email" 
+                                                   class="form-control" 
+                                                   name="email" 
+                                                   placeholder="E-Mail Id" 
+                                                   required
+                                                   value="{{ form.email.value|default:'' }}">
+                                            {% if form.email.errors %}
+                                                <div class="error-message">{{ form.email.errors.0 }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <!-- City Field -->
+                                        <div class="col-md-6">
+                                            <select class="form-select" name="city" required>
+                                                <option value="">Select a City</option>
+                                                <option value="mumbai" {% if form.city.value == 'mumbai' %}selected{% endif %}>Mumbai</option>
+                                                <option value="delhi" {% if form.city.value == 'delhi' %}selected{% endif %}>Delhi</option>
+                                                <option value="bangalore" {% if form.city.value == 'bangalore' %}selected{% endif %}>Bangalore</option>
+                                                <option value="chennai" {% if form.city.value == 'chennai' %}selected{% endif %}>Chennai</option>
+                                                <option value="kolkata" {% if form.city.value == 'kolkata' %}selected{% endif %}>Kolkata</option>
+                                                <option value="hyderabad" {% if form.city.value == 'hyderabad' %}selected{% endif %}>Hyderabad</option>
+                                                <option value="pune" {% if form.city.value == 'pune' %}selected{% endif %}>Pune</option>
+                                                <option value="ahmedabad" {% if form.city.value == 'ahmedabad' %}selected{% endif %}>Ahmedabad</option>
+                                                <option value="jaipur" {% if form.city.value == 'jaipur' %}selected{% endif %}>Jaipur</option>
+                                                <option value="other" {% if form.city.value == 'other' %}selected{% endif %}>Other</option>
+                                            </select>
+                                            {% if form.city.errors %}
+                                                <div class="error-message">{{ form.city.errors.0 }}</div>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <!-- Pin Code Field -->
+                                        <div class="col-md-6">
+                                            <input type="text" 
+                                                   class="form-control" 
+                                                   name="pincode" 
+                                                   placeholder="Pin Code" 
+                                                   required
+                                                   pattern="[0-9]{6}"
+                                                   maxlength="6"
+                                                   value="{{ form.pincode.value|default:'' }}">
+                                            {% if form.pincode.errors %}
+                                                <div class="error-message">{{ form.pincode.errors.0 }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Submit Button -->
+                                    <button type="submit" class="btn btn-send-otp">
+                                        Send OTP
+                                    </button>
+                                    
+                                    {% if messages %}
+                                        {% for message in messages %}
+                                            <div class="{% if message.tags == 'success' %}success-message{% else %}error-message{% endif %} text-center mt-3">
+                                                {{ message }}
+                                            </div>
+                                        {% endfor %}
+                                    {% endif %}
+                                </form>
+                                
+                                <!-- Contact Information -->
+                                <div class="contact-info">
+                                    <div class="contact-title">Contact us Alternatively , You can Contact</div>
+                                    <div class="contact-subtitle">Our Business Partner Team</div>
+                                    <div class="phone-number">Phone Number : 022 982231</div>
+                                    <div class="phone-number">Email ID : Bussinesspartner@traco.in</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+    <section class="partnership-section">
+        <div class="container">
+            <!-- Introduction -->
+            <div class="partnership-intro">
+                <h2 class="intro-title">
+                    People become partners to earn passive income and grow with a trusted brand.
+                </h2>
+                <p class="intro-description">
+                    They get access to high commissions, marketing support, and long-term business potential.
+                </p>
+            </div>
+            
+            <!-- Divider -->
+            <div class="divider"></div>
+            
+            <!-- Benefits Grid -->
+            <div class="row">
+                <!-- Technology -->
+                <div class="col-lg-6 col-md-12">
+                    <div class="benefit-item">
+                        <div class="benefit-icon icon-technology" style="font-size: 100px;">
+                            💻
+                        </div>
+                        <div class="benefit-content">
+                            <h3 class="benefit-title">Technology</h3>
+                            <p class="benefit-description">
+                                A customer-centric focus on technology with pioneering product launches like TradeTiger, online browser-based trading, installable terminals, mobile, call n trade and in-person trade through branch offices.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Training -->
+                <div class="col-lg-6 col-md-12">
+                    <div class="benefit-item">
+                        <div class="benefit-icon icon-training" style="font-size: 100px;">
+                            📊
+                        </div>
+                        <div class="benefit-content">
+                            <h3 class="benefit-title">Training</h3>
+                            <p class="benefit-description">
+                                Comprehensive training for the business partner and their employees at the nearest branch.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Research -->
+                <div class="col-lg-6 col-md-12">
+                    <div class="benefit-item">
+                        <div class="benefit-icon icon-research" style="font-size: 100px;">
+                            🔍
+                        </div>
+                        <div class="benefit-content">
+                            <h3 class="benefit-title">Research</h3>
+                            <p class="benefit-description">
+                                In an information-centric business like ours, knowledge makes all the difference. We deliver quality and in-depth research.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Marketing Support -->
+                <div class="col-lg-6 col-md-12">
+                    <div class="benefit-item">
+                        <div class="benefit-icon icon-marketing" style="font-size: 100px;">
+                            📈
+                        </div>
+                        <div class="benefit-content">
+                            <h3 class="benefit-title">Marketing Support</h3>
+                            <p class="benefit-description">
+                                Facilitating business development by client level events, and activities for your outlet.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> -->
+    <script>
+        // Form validation and enhancement
+        document.getElementById('partnerForm').addEventListener('submit', function(e) {
+            const phone = document.querySelector('input[name="phone"]').value;
+            const pincode = document.querySelector('input[name="pincode"]').value;
+            
+            // Phone validation
+            if (!/^[0-9]{10}$/.test(phone)) {
+                e.preventDefault();
+                alert('Please enter a valid 10-digit phone number');
+                return;
+            }
+            
+            // Pincode validation
+            if (!/^[0-9]{6}$/.test(pincode)) {
+                e.preventDefault();
+                alert('Please enter a valid 6-digit pin code');
+                return;
+            }
+        });
+        
+        // Auto-format phone number
+        document.querySelector('input[name="phone"]').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '').substring(0, 10);
+        });
+        
+        // Auto-format pincode
+        document.querySelector('input[name="pincode"]').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '').substring(0, 6);
+        });
+    </script>
+
+
+{% endblock %}

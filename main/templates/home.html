@@ -1,0 +1,706 @@
+<!-- home.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .custom-card {
+  border-radius: 20px;
+  padding: 30px;
+  min-height: 250px;
+  /* margin: 10px; */
+  box-shadow: 0px 6px 15px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dark-card {
+    margin-top: 120px;
+  background: linear-gradient(145deg, #6d6d6d, #434242);
+  color: white;
+}
+
+.highlight-card {
+  background-color: #ccff00; /* neon green */
+  color: black;
+  min-height: 400px;
+}
+
+.step-number {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #b3ff00; /* green for numbers */
+}
+
+.card-title {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.learn-more {
+  font-weight: bold;
+  color: black;
+  text-decoration: none;
+}
+
+.learn-more:hover {
+  text-decoration: underline;
+}
+/* Timeline Container */
+.timeline {
+  position: relative;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* Connector Line */
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  background: #bfff00;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -2px;
+  box-shadow: 0 0 20px #bfff00;
+}
+
+/* Each Step */
+.timeline-step {
+  padding: 40px 20px;
+  position: relative;
+  width: 50%;
+}
+
+
+/* how works */
+   .process-section {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .process-title {
+      color: #fff;
+      font-weight: bold;
+      margin-bottom: 50px;
+    }
+
+    .process-step {
+      position: relative;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .process-icon {
+      width: 90px;
+      height: 90px;
+      background: linear-gradient(135deg, #5e5aff, #00c3ff);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 32px;
+      color: #fff;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0px 0 50px #6fda2d;
+    }
+
+    .process-step h2 {
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .process-line {
+      position: absolute;
+      top: 45px;
+      left: 50%;
+      height: 3px;
+      background: #d1ff52;
+      width: 100%;
+      z-index: 1;
+    }
+
+    .process-line::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: -50%;
+      width: 200%;
+      height: 3px;
+      background: #d1ff52;
+      z-index: -1;
+    }
+
+
+
+
+
+.process-section {
+      padding: 50px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .process-title {
+      color: #fff;
+      font-weight: bold;
+      margin-bottom: 50px;
+    }
+
+    .step {
+      position: relative;
+      text-align: center;
+      color: #d1ff52;
+      padding: 20px;
+    }
+
+    .step-icon {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 40px;
+      background: #0c0e11;
+      border: 3px solid #d1ff52;
+      box-shadow: 0 0 30px #d1ff52;
+      color: #66b3ff;
+    }
+
+    .step h5 {
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    /* SVG line container */
+    .zigzag-line {
+      position: absolute;
+      top: 120px;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .zigzag-line path {
+      stroke: #d1ff52;
+      stroke-width: 4;
+      fill: none;
+      filter: drop-shadow(0 0 8px #d1ff52);
+    }
+    .process-step p{
+      color: white;
+    }
+
+   
+
+/* circle */
+    .sidebar {
+      background-color: #676666;
+      /* height: 100vh; */
+      padding: 20px;
+      color: #ddd;
+    }
+    .card {
+      background-color:  #676666;
+      border-radius: 12px;
+      color: #fff;
+    }
+    canvas {
+         background-color:  #676666;
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+     .chart-card {
+         background-color:  #676666;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .chart-title {
+      color: #e6ff57;
+      font-weight: bold;
+    }
+    .chart-subtitle {
+      color: #e6ff57;
+      font-size: 1.2rem;
+    }
+ 
+
+
+</style>
+
+
+<div class="container-fluid bg-dark text-white min-vh-100 position-relative">
+
+    {% if background_image and background_image.background_image %}
+        <div class="position-absolute top-0 start-0 w-100 h-100" 
+             style="background-image: url('{{ background_image.background_image.url }}'); 
+                    background-size: cover; 
+                    background-position: center; 
+                    background-repeat: no-repeat;
+                    opacity: 0.3; 
+                    z-index: 1;">
+        </div>
+    
+        
+    {% else %}
+        <!-- Fallback gradient background -->
+        <div class="position-absolute top-0 start-0 w-100 h-100" 
+             style="background: linear-gradient(135deg, #1a1a1a 0%, #2d4a2d 100%); z-index: 1;">
+        </div>
+    {% endif %}
+    
+    <div class="container position-relative" style="z-index: 3;">
+        <div class="row align-items-center min-vh-100">
+            <!-- Left Content -->
+            <div class="col-lg-6">
+                <div class="mb-4 mt-4">
+                    <span class="badge text-white px-3 py-2 mb-3 fs-4">Keep Your Money Safe <span style="background: linear-gradient(45deg, #ffff00, #a7d72d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">!!!</span></span>
+                </div>
+                
+                <h1 class="display-4 fw-bold mb-4">
+                    <span style="background: linear-gradient(45deg, #ffff00, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Build Confidence With</span><br>
+                     <span style="background: linear-gradient(45deg, #ffff00, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Every Single Trade.</span><br>
+                     <span style="background: linear-gradient(45deg, #ffff00, #aed948); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Invest For Your Future</span><br>
+                     <hr>
+                   
+                </h1>
+                
+                <!-- User Avatars Section -->
+                <div class="d-flex align-items-center mb-4">
+                    <div class="d-flex me-3">
+                        {% for avatar in user_avatars %}
+                            <div class="rounded-circle overflow-hidden border border-2 border-success me-n2" style="width: 50px; height: 50px;">
+                                <img src="{{ avatar.avatar.url }}" alt="{{ avatar.name }}" class="w-100 h-100 object-fit-cover">
+                            </div>
+                        {% empty %}
+                            <!-- Fallback if no avatars in database -->
+                            <div class="rounded-circle bg-success d-flex align-items-center justify-content-center me-n2" style="width: 50px; height: 50px;">
+                                <i class="fas fa-user text-dark"></i>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="ms-3">
+                        <h2 class="mb-0 text-light">500+</h2>
+                        <h5 class="mb-0 text-light">Realtime Users</h5>
+                    </div>
+                </div>
+                
+                <!-- CTA Buttons -->
+                <!-- <div class="d-flex gap-3">
+                    <button class="btn btn-success btn-lg px-4">Start Trading</button>
+                    <button class="btn btn-outline-light btn-lg px-4">Learn More</button>
+                </div> -->
+            </div>
+            
+            <!-- Right Content - Main Hero Image -->
+            <div class="col-lg-6 text-center">
+                {% if hero_image %}
+                    <img src="{{ hero_image.image.url }}" alt="{{ hero_image.alt_text }}" class="img-fluid rounded-3 shadow-lg">
+                {% else %}
+                    <!-- Fallback image -->
+                    <div class="bg-success rounded-3 d-flex align-items-center justify-content-center" style="height: 400px;">
+                        <i class="fas fa-chart-line fa-5x text-dark"></i>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Additional Images Gallery Section -->
+    {% if homepage_images %}
+    <div class="container position-relative" style="z-index: 3;">
+        <div class="row py-5">
+            <div class="col-12">
+                <h2 class="text-center mb-5 text-success">Our Features</h2>
+                <div class="row g-4">
+                    {% for image in homepage_images %}
+                        <div class="col-md-4 col-sm-6">
+                            <div class="card bg-transparent border-success">
+                                <img src="{{ image.image.url }}" class="card-img-top" alt="{{ image.alt_text }}" style="height: 200px; object-fit: cover;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-success">{{ image.title }}</h5>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<div class="container-fluid text-white py-5" style="background-color: black;">
+    <div class="row align-items-center">
+        
+        <!-- Left Side: Text -->
+        <div class="col-lg-7 text-center text-lg-start">
+            
+            <!-- 20 with glow -->
+            <h1 class="display-flex text-center fw-bold mb-4" style="color:#fff; text-shadow:0 0 40px #c7f707; font-size: 200px;">
+                20
+            </h1>
+
+            <h1 class="lead display-flex text-center" style="font-size: 28px;">
+                20 years of industry expertise, we've empowered thousands 
+                of traders to take control of their financial future. 
+                Our platform 
+                <span class="text-success fw-semibold">
+                    combines proven experience with cutting-edge tools 
+                    to help you trade smarter, faster, and more confidently.
+                </span>
+            </h1>
+
+            <div class="row">
+
+            <h3 class="mt-4 fw-bold col-md-4 text-center">
+                <span class="text-success">Your</span> Trusted <br>
+                <span class="text-success">Partners of</span> <strong>TRACO</strong>
+            </h3>
+
+            <h6 class="mt-3 text-white col-md-4 ml-3 text-center">
+                Built on trust. Driven by results. <br>
+                Your partner in every market move.
+            </h6>
+            </div>
+        </div>
+
+        <!-- Right Side: Dynamic Image -->
+        <div class="col-lg-5 text-center">
+            {% if anniversary_image %}
+                <img src="{{ anniversary_image.image.url }}" 
+                     alt="{{ anniversary_image.alt_text }}" 
+                     class="img-fluid" style="max-height: 400px; filter: drop-shadow(0px 5px 15px rgba(0,0,0,0.6));">
+            {% else %}
+                <!-- Fallback -->
+                <img src="{% static 'images/fallback.jpg' %}" 
+                     alt="Anniversary" 
+                     class="img-fluid" style="max-height: 400px; filter: drop-shadow(0px 5px 15px rgba(0,0,0,0.6));">
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Section: How it Works -->
+<div class="container-fluid" style="background-color: black;">
+  <div class="row justify-content-center text-center">
+    
+    <!-- Card 1 -->
+    <div class="col-md-4  my-5">
+      <div class="custom-card dark-card">
+        <h3 class="step-number">01.</h3>
+        <p class="card-title">Service For Any <br> Level of Expertise.</p>
+      </div>
+    </div>
+
+    <!-- Card 2 (highlighted) -->
+    <div class="col-md-4  my-5">
+      <div class="custom-card highlight-card">
+        <h3 class="step-number text-dark">02.</h3>
+        <h5 class="fw-bold">Industries Best Practices</h5>
+        <h4>
+          We follow the industry's best practices to ensure security, transparency, 
+          and performance at every level. From advanced risk management to …….
+        </h4>
+        <a href="#" class="learn-more">Learn More →</a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-md-4  my-5">
+      <div class="custom-card dark-card">
+        <h3 class="step-number">03.</h3>
+        <p class="card-title">Protected By <br>Insurance</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- how its worked -->
+<section class="process-section container-fluid bg-dark">
+  <h2 class="process-title">How it Works?</h2>
+  <div class="row justify-content-center align-items-center">
+
+    <!-- Step 1 -->
+    <div class="col-md-3 process-step">
+      <div class="process-icon">
+        <i class="fa-solid fa-fingerprint"></i>
+      </div>
+      <h2>Apply</h2>
+      <h5 class="text-light">Join thousands of traders who trust our platform every day.</h5>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="col-md-3 process-step">
+      <div class="process-icon">
+        <i class="fa-solid fa-clipboard-check"></i>
+      </div>
+      <h2>Assessment</h2>
+      <h5 class="text-light">Take our short assessment to discover your trading style, risk tolerance, and the tools that fit you best.</h5>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="col-md-3 process-step">
+      <div class="process-icon">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+      </div>
+      <h2>Get Funded</h2>
+      <h5 class="text-light">Trade with our capital and keep up to 90% of the profits.</h5>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="col-md-3 process-step">
+      <div class="process-icon">
+        <i class="fa-solid fa-chart-line"></i>
+      </div>
+      <h2>Trade & Grow</h2>
+      <h5 class="text-light">Whether you're just starting or scaling up, our tools, support, and funding help you grow with confidence.</h5>
+    </div>
+  </div>
+</section>
+
+  <!-- barchart -->
+   
+<div class="container-fluid bg-dark" style="margin: my-3;border: 10px solid yellow;">
+  <div class="row">
+
+    <!-- Sidebar -->
+    <aside class="col-lg-3 col-md-4 sidebar">
+      <h5>Hilma Trading Group</h5>
+      <div class="text-center my-3">
+       <img src="{% if user.userprofile.profile_picture %}{{ user.userprofile.profile_picture.url }}{% else %}/static/images/default.png{% endif %}" 
+     class="rounded-circle" 
+        width="100"
+       height="100"
+     alt="{{ user.username }}">
+        <p class="mt-2 mb-0">Hello John</p>
+        <small>johnbenando@gmail.in</small>
+      </div>
+      <nav class="nav flex-column mt-4 fs-3">
+        <a href="#" class="nav-link text-light">Dashboard</a>
+        <a href="#" class="nav-link text-light">Live Trading Room</a>
+        <a href="#" class="nav-link text-light">Trading Tools</a>
+        <a href="#" class="nav-link text-light">FX Calculator</a>
+        <a href="#" class="nav-link text-light">News Calendar</a>
+        <a href="#" class="nav-link text-light">Elite Trader Tools</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="col-lg-9 col-md-8">
+
+      <!-- Account Info -->
+      <div class="d-flex justify-content-between align-items-center my-3">
+        <h6>Account 123456 <span class="text-success">● Active</span></h6>
+        <div>
+          <span>Evaluation $15,000</span>
+          <button class="btn btn-sm btn-outline-light ms-2">RESET</button>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h5>Balance</h5>
+            <h5 class="text-warning">$15,078.00</h5>
+            <small class="text-warning">↑ 55% this Week</small>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h5>Equality</h5>
+            <h5 class="text-warning">$13,485.44</h5>
+            <small class="text-warning">↓ 35% this Week</small>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h5>Max Risk Capital</h5>
+            <h5 class="text-warning">$178.00</h5>
+            <small>Updated every 10s</small>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h6>Drawdown Limit</h6>
+            <h5>$15,078.00</h5>
+            <small>Highest Balance $15078</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart + Drawdown/Goals -->
+      <div class="row g-3">
+        <!-- Chart (Left) -->
+        <div class="col-md-8">
+         <div class="chart-card">
+      <div class="chart-header mb-3">
+        <div>
+          <h5 class="chart-title">Account Balance</h5>
+          <p class="chart-subtitle mb-0">Monitor Your Account Balance Fluctuation Over Time</p>
+        </div>
+        <div>
+          <select class="form-select form-select-sm bg-dark text-light">
+            <option>Year</option>
+            <option>Month</option>
+            <option>Week</option>
+          </select>
+        </div>
+      </div>
+      <canvas id="balanceChart"></canvas>
+      </div>
+    </div>
+
+          <div class="col-md-4">
+  <div class="card p-3 mb-3 text-center py-5">
+    <h6 class="mb-4">Drawdown</h6>
+    <div class="d-flex align-items-center justify-content-center gap-4">
+      
+      <!-- Balance Left -->
+      <div>
+        <span class="d-inline-block p-3 bg-white text-dark fw-bold"
+              style="border: 10px solid rgb(227, 77, 31); border-radius: 50%;">
+          25%
+        </span>
+        <div class="mt-2 small">of Balance Left</div>
+      </div>
+
+      <!-- Equity Left -->
+      <div>
+        <span class="d-inline-block p-3 bg-white text-dark fw-bold"
+              style="border: 10px solid rgb(227, 77, 31); border-radius: 50%;">
+          31%
+        </span>
+        <div class="mt-2 small">of Equity Left</div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+         <div class="card p-3 mb-3 text-center py-5">
+            <h6>Goals</h6>
+            <div class="d-flex align-items-center justify-content-center gap-4">
+      
+      <!-- Balance Left -->
+      <div>
+        <span class="d-inline-block p-3 bg-white text-dark fw-bold"
+              style="border: 10px solid rgb(227, 77, 31); border-radius: 50%;">
+          11%
+        </span>
+        <div class="mt-2 small">$1,087 Out of<br> $10,000</div>
+      </div>
+
+      <!-- Equity Left -->
+      <div>
+        <span class="d-inline-block p-3 bg-white text-dark fw-bold"
+              style="border: 10px solid rgb(227, 77, 31); border-radius: 50%;">
+          31%
+        </span>
+        <div class="mt-2 small">7 Trading Days out of <br>30 Days</div>
+      </div>
+
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- image -->
+<section class="bg-dark py-5">
+  <div><h1 class="text-white text-center py-3">Build A <span style="color: #6fda2d;">Strong</span> Community</h1>
+  <h3 class="text-warning text-center py-3">Join a global network of passionate traders. Share strategies,<br>
+learn from experts, and grow together in a supportive,<br>
+success-driven environment.</h3>
+  </div>
+
+  <div class="container-fluid py-5">
+    <div class="row g-3 justify-content-center">
+      {% for img in images %}
+        <div class="col-md-4 col-sm-6">
+          <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <img src="{{ img.image.url }}" alt="{{ img.alt_text }}"
+                 class="img-fluid w-100"
+                 style="height: 350px; object-fit: cover; border-radius: 20px;">
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    const ctx = document.getElementById('balanceChart').getContext('2d');
+    const balanceChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+        datasets: [
+          {
+            label: 'Line 1',
+            data: [40, 70, 20, 80, 45],
+            borderColor: 'limegreen',
+            backgroundColor: 'transparent',
+            borderWidth: 3,
+            tension: 0.3
+          },
+          {
+            label: 'Line 2',
+            data: [20, 40, 80, 55, 90],
+            borderColor: 'crimson',
+            backgroundColor: 'transparent',
+            borderWidth: 3,
+            tension: 0.3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#ccc' },
+            grid: { color: '#444' }
+          },
+          y: {
+            min: 0,
+            max: 100,
+            ticks: { color: '#ccc' },
+            grid: { color: '#444' }
+          }
+        }
+      }
+    });
+  </script>
+
+
+{% endblock %}

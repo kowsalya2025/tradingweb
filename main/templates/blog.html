@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .fixed-img {
+  height: 350px;          /* same height for all */
+  width: 100%;            /* take full width of card */
+  object-fit: cover;      /* crop image nicely */
+  border-top-left-radius: 1.5rem;  /* match Bootstrap rounded-top */
+  border-top-right-radius: 1.5rem;
+}
+
+
+</style>
+
+<section class="container-fluid py-5 bg-dark">
+  <div class="row align-items-center">
+    
+    <!-- LEFT CONTENT -->
+    <div class="col-md-6 text-center text-md-start">
+      <h2 class="fw-bold text-white text-center mb-3">Don’t Just Gain info <br>
+        <span style="color:#a6ff00;">Build Knowledge</span>
+      </h2>
+      <h3 class="text-white mt-3 text-center mx-5">
+        Whether you’re a new investor or a market expert, we’ve got something for everyone at the 
+        <span style="color:#a6ff00; font-weight:600;">TRACO</span> blog
+      </h3>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="col-md-6 text-center position-relative">
+      {% if knowledge_image %}
+        <div class="position-relative d-inline-block">
+          <!-- Image -->
+          <img src="{{ knowledge_image.image.url }}" alt="{{ knowledge_image.alt_text }}"
+               class="rounded-circle img-fluid border border-success border-2"
+               style="max-width: 280px;">
+
+          <!-- Outer glowing rings -->
+          <div class="position-absolute top-50 start-50 translate-middle rounded-circle"
+               style="width:330px; height:330px; border:2px solid #a6ff00; border-radius:50%;"></div>
+          <div class="position-absolute top-50 start-50 translate-middle rounded-circle"
+               style="width:370px; height:370px; border:1px solid #a6ff00; border-radius:50%;"></div>
+
+          <!-- Decorative floating icons -->
+          <div class="position-absolute top-0 end-0 translate-middle p-3 bg-primary rounded-circle shadow"
+               style="color:white;">
+            <i class="fa-solid fa-star-of-life"></i>
+          </div>
+          <div class="position-absolute bottom-0 start-0 translate-middle p-3 bg-primary rounded-circle shadow"
+               style="color:white;">
+            <i class="fa-solid fa-star-of-life"></i>
+          </div>
+        </div>
+      {% else %}
+        <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center"
+             style="width:280px; height:280px;">
+          No Image
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+<section class="bg-dark">
+<div class="container py-5">
+  <!-- Category Tabs -->
+ <ul class="nav nav-pills justify-content-center mb-4 fs-2 py-1 px-5" style="border: 1px solid white;">
+  <li class="nav-item">
+ <a class="nav-link {% if active_category == 'Stocks' %}active{% endif %} mx-3"
+   href="{% url 'blog_category' 'Stocks' %}">Stocks</a>
+
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if active_category == 'Mutual Funds' %}active{% endif %} mx-3" 
+       href="{% url 'blog_category' 'Mutual Funds' %}">Mutual Funds</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if active_category == 'Personal Finance' %}active{% endif %} mx-3" 
+       href="{% url 'blog_category' 'Personal Finance' %}">Personal Finance</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if active_category == 'Futures & Options' %}active{% endif %} mx-3" 
+       href="{% url 'blog_category' 'Futures & Options' %}">Futures & Options</a>
+  </li>
+</ul>
+
+  <!-- Blog Cards -->
+  <div class="row">
+  {% for post in posts %}
+  <div class="col-md-4 mb-4">
+    <div class="card h-100 shadow-lg border-0 rounded-5">
+      <div class="card-img-wrapper">
+        <img src="{{ post.image.url }}" class="card-img-top fixed-img" alt="{{ post.title }}">
+      </div>
+      <div class="card-body text-center">
+        <h6 class="text-muted">{{ post.read_time }} . {{ post.published_date|date:"d M Y" }}</h6>
+        <h6 class="mt-2 fw-bold">{{ post.title }}</h6>
+        <h6 class="text-muted">{{ post.description|truncatewords:12 }}</h6>
+      </div>
+    </div>
+  </div>
+{% endfor %}
+  </div>
+</div>
+
+</section>
+
+
+{% endblock %}

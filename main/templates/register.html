@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid bg-dark">
+  <div class="row min-vh-100 d-flex align-items-center">
+    
+    <!-- Left side: dynamic image -->
+    <div class="col-md-6 text-center mb-4 mb-md-0">
+      {% if image %}
+        <img src="{{ image.image.url }}" class="img-fluid rounded" alt="Login Image">
+      {% else %}
+        <img src="{% static 'images/default.png' %}" class="img-fluid rounded" alt="Default">
+      {% endif %}
+    </div>
+
+    <!-- Right side: Register Form -->
+    <div class="col-md-4 bg-dark text-light p-5 rounded shadow">
+      <h2 class="text-center text-warning mb-4">Create Your Account</h2>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        
+        <!-- Show non-field errors -->
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">
+            {{ form.non_field_errors }}
+          </div>
+        {% endif %}
+
+        <!-- Render each field -->
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label fs-4" style="color: rgb(187, 228, 19);">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+              <div class="text-danger small">
+                {{ field.errors|striptags }}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-warning w-100 fs-3 my-3">Register</button>
+      </form>
+
+      <div class="text-center mt-3 fs-3">
+        <a href="{% url 'login' %}" style="color: rgb(187, 228, 19);" >Already have an account? Login</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
